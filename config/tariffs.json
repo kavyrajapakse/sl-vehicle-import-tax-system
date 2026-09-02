@@ -1,0 +1,481 @@
+{
+    "settings": {
+        "default_cid_rate": 30,
+        "default_sur_rate": 50,
+        "default_pal_rate": 10,
+        "default_vat_rate": 18,
+        "default_ssl_rate": 2.5,
+        "default_vel_fee": 15000,
+        "default_com_fee": 4000,
+        "japan_tax_rate": 10,
+        "used_valuation_factor": 85,
+        "luxury_tax_thresholds": {
+            "petrol": 5000000,
+            "diesel": 6000000,
+            "hybrid_petrol": 5000000,
+            "phev_petrol": 5000000,
+            "hybrid_diesel": 6000000,
+            "dhev_diesel": 6000000,
+            "electric": 12000000
+        },
+        "luxury_tax_rate": 100,
+        "exchange_rates": {
+            "JPY_TO_LKR_CUSTOMS": 2.0474,
+            "USD_TO_LKR_CUSTOMS": 327.82,
+            "EUR_TO_LKR_CUSTOMS": 380.08,
+            "GBP_TO_LKR_CUSTOMS": 443.36,
+            "USD_TO_LKR_BANK": 331.75,
+            "JPY_TO_LKR_BANK": 2.0802,
+            "last_synced_at": "2026-09-02 17:05:08",
+            "USD_TO_JPY_CROSS": 160.11,
+            "sync_source": "Live Global FX Market Feed (USD base)"
+        },
+        "default_bank_charges": {
+            "lc_opening_commission_pct": 0.25,
+            "swift_charges": 6500,
+            "stamp_duty_pct": 0.1,
+            "acceptance_commission_pct": 0.15,
+            "port_wharfage": 45000,
+            "clearing_agent_fee": 35000,
+            "demurrage_est": 0,
+            "transport_to_showroom": 25000,
+            "dmt_inspection_fee": 15000
+        }
+    },
+    "gazette": {
+        "current_gazette_number": "2421\/44 OF 31.01.2025 (BUDGET 2025)",
+        "categories": [
+            {
+                "id": "hybrid_petrol",
+                "name": "Petrol Hybrid Car (HEV) - HS 8703.40",
+                "fuel_type": "hybrid_petrol",
+                "hs_heading": "8703.40",
+                "unit": "cc",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 1000,
+                        "rate_per_unit": 2750,
+                        "min_duty": 1810900,
+                        "hs_code": "8703.40.28"
+                    },
+                    {
+                        "min_cc": 1001,
+                        "max_cc": 1300,
+                        "rate_per_unit": 2750,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.35"
+                    },
+                    {
+                        "min_cc": 1301,
+                        "max_cc": 1500,
+                        "rate_per_unit": 3450,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.35"
+                    },
+                    {
+                        "min_cc": 1501,
+                        "max_cc": 1600,
+                        "rate_per_unit": 4800,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.51"
+                    },
+                    {
+                        "min_cc": 1601,
+                        "max_cc": 1800,
+                        "rate_per_unit": 6300,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.53"
+                    },
+                    {
+                        "min_cc": 1801,
+                        "max_cc": 2000,
+                        "rate_per_unit": 6900,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.58"
+                    },
+                    {
+                        "min_cc": 2001,
+                        "max_cc": 2500,
+                        "rate_per_unit": 7250,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.71"
+                    },
+                    {
+                        "min_cc": 2501,
+                        "max_cc": 3000,
+                        "rate_per_unit": 9650,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.71"
+                    },
+                    {
+                        "min_cc": 3001,
+                        "max_cc": 9999,
+                        "rate_per_unit": 12050,
+                        "min_duty": 0,
+                        "hs_code": "8703.40.91"
+                    }
+                ]
+            },
+            {
+                "id": "petrol_conventional",
+                "name": "Petrol Car (Spark-Ignition) - HS 8703.21-24",
+                "fuel_type": "petrol",
+                "hs_heading": "8703.21 - 8703.24",
+                "unit": "cc",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 1000,
+                        "rate_per_unit": 2450,
+                        "min_duty": 1992000,
+                        "hs_code": "8703.21.69"
+                    },
+                    {
+                        "min_cc": 1001,
+                        "max_cc": 1300,
+                        "rate_per_unit": 3850,
+                        "min_duty": 0,
+                        "hs_code": "8703.22.50"
+                    },
+                    {
+                        "min_cc": 1301,
+                        "max_cc": 1500,
+                        "rate_per_unit": 4450,
+                        "min_duty": 0,
+                        "hs_code": "8703.22.50"
+                    },
+                    {
+                        "min_cc": 1501,
+                        "max_cc": 1800,
+                        "rate_per_unit": 6400,
+                        "min_duty": 0,
+                        "hs_code": "8703.23.55"
+                    },
+                    {
+                        "min_cc": 1801,
+                        "max_cc": 2000,
+                        "rate_per_unit": 7700,
+                        "min_duty": 0,
+                        "hs_code": "8703.23.59"
+                    },
+                    {
+                        "min_cc": 2001,
+                        "max_cc": 2500,
+                        "rate_per_unit": 8450,
+                        "min_duty": 0,
+                        "hs_code": "8703.23.70"
+                    },
+                    {
+                        "min_cc": 2501,
+                        "max_cc": 3000,
+                        "rate_per_unit": 10850,
+                        "min_duty": 0,
+                        "hs_code": "8703.23.70"
+                    },
+                    {
+                        "min_cc": 3001,
+                        "max_cc": 9999,
+                        "rate_per_unit": 13300,
+                        "min_duty": 0,
+                        "hs_code": "8703.24.50"
+                    }
+                ]
+            },
+            {
+                "id": "diesel_conventional",
+                "name": "Diesel Car \/ SUV (Compression-Ignition) - HS 8703.31-33",
+                "fuel_type": "diesel",
+                "hs_heading": "8703.31 - 8703.33",
+                "unit": "cc",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 1500,
+                        "rate_per_unit": 5550,
+                        "min_duty": 0,
+                        "hs_code": "8703.31.70"
+                    },
+                    {
+                        "min_cc": 1501,
+                        "max_cc": 1800,
+                        "rate_per_unit": 8300,
+                        "min_duty": 0,
+                        "hs_code": "8703.32.55"
+                    },
+                    {
+                        "min_cc": 1801,
+                        "max_cc": 2000,
+                        "rate_per_unit": 9650,
+                        "min_duty": 0,
+                        "hs_code": "8703.32.59"
+                    },
+                    {
+                        "min_cc": 2001,
+                        "max_cc": 2500,
+                        "rate_per_unit": 9650,
+                        "min_duty": 0,
+                        "hs_code": "8703.32.95"
+                    },
+                    {
+                        "min_cc": 2501,
+                        "max_cc": 3000,
+                        "rate_per_unit": 12050,
+                        "min_duty": 0,
+                        "hs_code": "8703.33.50"
+                    },
+                    {
+                        "min_cc": 3001,
+                        "max_cc": 9999,
+                        "rate_per_unit": 14500,
+                        "min_duty": 0,
+                        "hs_code": "8703.33.50"
+                    }
+                ]
+            },
+            {
+                "id": "electric_bev",
+                "name": "Electric Car \/ SUV (BEV) - HS 8703.80",
+                "fuel_type": "electric",
+                "hs_heading": "8703.80",
+                "unit": "kW",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 50,
+                        "rate_per_unit": 9050,
+                        "min_duty": 0,
+                        "hs_code": "8703.80.31"
+                    },
+                    {
+                        "min_cc": 51,
+                        "max_cc": 100,
+                        "rate_per_unit": 12050,
+                        "min_duty": 0,
+                        "hs_code": "8703.80.32"
+                    },
+                    {
+                        "min_cc": 101,
+                        "max_cc": 200,
+                        "rate_per_unit": 18100,
+                        "min_duty": 0,
+                        "hs_code": "8703.80.33"
+                    },
+                    {
+                        "min_cc": 201,
+                        "max_cc": 9999,
+                        "rate_per_unit": 48300,
+                        "min_duty": 0,
+                        "hs_code": "8703.80.34"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_bus_10_14",
+                "name": "Passenger Van \/ Mini Bus (10-14 Seats) - HS 8702.10",
+                "fuel_type": "diesel",
+                "hs_heading": "8702.10.39",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 5432650,
+                        "min_duty": 5432650,
+                        "hs_code": "8702.10.39"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_bus_15_29",
+                "name": "Commercial Passenger Bus (15-29 Seats) - HS 8702.10",
+                "fuel_type": "diesel",
+                "hs_heading": "8702.10.51",
+                "unit": "seat",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 185000,
+                        "min_duty": 3500000,
+                        "hs_code": "8702.10.51"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_bus_30_plus",
+                "name": "Heavy Coach \/ Passenger Bus (30+ Seats) - HS 8702.10",
+                "fuel_type": "diesel",
+                "hs_heading": "8702.10.60",
+                "unit": "seat",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 150000,
+                        "min_duty": 4500000,
+                        "hs_code": "8702.10.60"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_double_cab",
+                "name": "Double Cab Pickup (4x4 \/ 4x2) - HS 8704.21",
+                "fuel_type": "diesel",
+                "hs_heading": "8704.21.91",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 6036300,
+                        "min_duty": 6036300,
+                        "hs_code": "8704.21.91"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_single_cab",
+                "name": "Single Cab Pickup \/ Crew Cab - HS 8704.21",
+                "fuel_type": "diesel",
+                "hs_heading": "8704.21.50",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 3250000,
+                        "min_duty": 3250000,
+                        "hs_code": "8704.21.50"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_light_truck",
+                "name": "Light Commercial Lorry (GVW <= 3.5 Tonnes) - HS 8704.21",
+                "fuel_type": "diesel",
+                "hs_heading": "8704.21.20",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 2850000,
+                        "min_duty": 2850000,
+                        "hs_code": "8704.21.20"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_medium_truck",
+                "name": "Medium Commercial Lorry (GVW 3.5 - 5 Tonnes) - HS 8704.22",
+                "fuel_type": "diesel",
+                "hs_heading": "8704.22.20",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 3950000,
+                        "min_duty": 3950000,
+                        "hs_code": "8704.22.20"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_heavy_truck",
+                "name": "Heavy Lorry \/ Tipper \/ Dump Truck (GVW > 5 Tonnes) - HS 8704.22-23",
+                "fuel_type": "diesel",
+                "hs_heading": "8704.22.90",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 4850000,
+                        "min_duty": 4850000,
+                        "hs_code": "8704.22.90"
+                    }
+                ]
+            },
+            {
+                "id": "commercial_prime_mover",
+                "name": "Road Tractor \/ Prime Mover for Semi-Trailer - HS 8701.20",
+                "fuel_type": "diesel",
+                "hs_heading": "8701.20.90",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 3500000,
+                        "min_duty": 3500000,
+                        "hs_code": "8701.20.90"
+                    }
+                ]
+            },
+            {
+                "id": "three_wheeler_passenger",
+                "name": "Three-Wheeler Passenger (Tuk-Tuk) - HS 8703.90",
+                "fuel_type": "petrol",
+                "hs_heading": "8703.90.10",
+                "unit": "unit",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 650000,
+                        "min_duty": 650000,
+                        "hs_code": "8703.90.10"
+                    }
+                ]
+            },
+            {
+                "id": "three_wheeler_electric",
+                "name": "Three-Wheeler Electric (e-Tuk) - HS 8703.80",
+                "fuel_type": "electric",
+                "hs_heading": "8703.80.10",
+                "unit": "kW",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 9999,
+                        "rate_per_unit": 35000,
+                        "min_duty": 350000,
+                        "hs_code": "8703.80.10"
+                    }
+                ]
+            },
+            {
+                "id": "motorcycle_petrol",
+                "name": "Motorcycle \/ Scooter (Spark-Ignition) - HS 8711.20",
+                "fuel_type": "petrol",
+                "hs_heading": "8711.20",
+                "unit": "cc",
+                "tiers": [
+                    {
+                        "min_cc": 0,
+                        "max_cc": 125,
+                        "rate_per_unit": 1650,
+                        "min_duty": 150000,
+                        "hs_code": "8711.20.10"
+                    },
+                    {
+                        "min_cc": 126,
+                        "max_cc": 250,
+                        "rate_per_unit": 2250,
+                        "min_duty": 250000,
+                        "hs_code": "8711.20.20"
+                    },
+                    {
+                        "min_cc": 251,
+                        "max_cc": 9999,
+                        "rate_per_unit": 3500,
+                        "min_duty": 450000,
+                        "hs_code": "8711.20.90"
+                    }
+                ]
+            }
+        ]
+    }
+}
