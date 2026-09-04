@@ -2,7 +2,7 @@
     "settings": {
         "default_cid_rate": 30,
         "default_sur_rate": 50,
-        "default_pal_rate": 0,
+        "default_pal_rate": 10,
         "default_vat_rate": 18,
         "default_ssl_rate": 2.5,
         "default_vel_fee": 15000,
@@ -26,7 +26,7 @@
             "GBP_TO_LKR_CUSTOMS": 443.46,
             "USD_TO_LKR_BANK": 332.03,
             "JPY_TO_LKR_BANK": 2.1365,
-            "last_synced_at": "2026-09-04 16:58:15",
+            "last_synced_at": "2026-09-04 17:12:46",
             "USD_TO_JPY_CROSS": 156.02,
             "sync_source": "Live Global FX Market Feed (USD base)"
         },

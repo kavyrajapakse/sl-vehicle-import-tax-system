@@ -144,6 +144,15 @@ foreach ($aquaAsycuda['taxes'] as $key => $taxItem) {
 assertTest("Box 47 Table Line-Item Sum reconciles 100% with Total Customs Duty ($linesSum == {$aquaAsycuda['total_customs_tax']})", 
     (int)$linesSum === (int)$aquaAsycuda['total_customs_tax']);
 
+// Non-Luxury vs Luxury Vehicle Checks
+$raizeNonLux = $taxEngine->calculateTaxes(3800000, 'petrol_conventional', 996, 'official_cusdec');
+assertTest("Non-Luxury Vehicle (Raize 3.8M CIF < 5.0M threshold) has LXT = 0", 
+    $raizeNonLux['taxes']['LXT']['amount'] === 0 && $raizeNonLux['statutory_base'] === (3800000 + $raizeNonLux['taxes']['CID']['amount'] + $raizeNonLux['taxes']['SUR']['amount'] + $raizeNonLux['taxes']['XID']['amount'] + $raizeNonLux['taxes']['PAL']['amount']));
+
+$pradoLux = $taxEngine->calculateTaxes(12500000, 'diesel_conventional', 2755, 'official_cusdec');
+assertTest("Luxury Vehicle (Prado 12.5M CIF > 6.0M threshold) has LXT > 0 and compounds into base", 
+    $pradoLux['taxes']['LXT']['amount'] > 0 && $pradoLux['statutory_base'] > 20000000);
+
 // TEST 7: Multi-Currency Landed Cost Conversions in LCEngine
 echo "\n--- TEST 7: LCEngine Multi-Currency LC Conversions (LKR, USD, EUR, GBP, JPY) ---\n";
 $lcLkr = $lcEngine->calculateLandedCost(5000000, 'LKR', 0);

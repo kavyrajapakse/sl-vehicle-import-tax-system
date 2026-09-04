@@ -85,8 +85,6 @@ try {
             $effectiveCifLkr = $minFloorCifLkr;
             $isUnderValued = true;
         }
-            $isUnderValued = true;
-        }
 
         $valuation = [
             'mode' => 'direct_cif',

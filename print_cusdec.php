@@ -176,7 +176,7 @@ $tariff = $taxes['tariff_info'] ?? [];
         </thead>
         <tbody>
           <?php 
-          $taxList = ['CID', 'SUR', 'XID', 'VAT', 'SSL', 'LXT', 'VEL', 'COM'];
+          $taxList = ['CID', 'SUR', 'XID', 'PAL', 'VAT', 'SSL', 'LXT', 'VEL', 'COM'];
           foreach ($taxList as $key):
             if (!isset($taxes['taxes'][$key])) continue;
             $t = $taxes['taxes'][$key];

@@ -637,7 +637,7 @@ function renderCalculationResults(data) {
   const tableBody = document.getElementById('cusdec_table_body');
   if (tableBody) {
     tableBody.innerHTML = '';
-    const taxList = ['CID', 'SUR', 'XID', 'VAT', 'SSL', 'LXT', 'VEL', 'COM'];
+    const taxList = ['CID', 'SUR', 'XID', 'PAL', 'VAT', 'SSL', 'LXT', 'VEL', 'COM'];
     
     taxList.forEach(key => {
       const item = taxes.taxes[key];
