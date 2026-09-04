@@ -18,18 +18,40 @@ try {
 
     $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
 
-    $calcMode = $input['calc_mode'] ?? 'direct_cif'; // 'direct_cif' or 'full_valuation'
-    $formulaMode = $input['formula_mode'] ?? 'official_cusdec'; // 'official_cusdec' or 'commercial_compound'
-    $categoryId = $input['category_id'] ?? 'hybrid_petrol';
-    $capacity = (float)($input['capacity'] ?? 1496);
-    $vehicleName = $input['vehicle_name'] ?? 'Toyota Aqua';
-    $chassisNo = $input['chassis_no'] ?? '-';
+    $calcMode = $input['calc_mode'] ?? 'direct_cif';
+    if (!in_array($calcMode, ['direct_cif', 'full_valuation'], true)) {
+        http_response_code(400);
+        echo json_encode(['status' => 'error', 'message' => 'Invalid calc_mode specified.']);
+        exit;
+    }
 
-    $minFloorCifLkr = isset($input['min_floor_cif_lkr']) && $input['min_floor_cif_lkr'] > 0 ? (float)$input['min_floor_cif_lkr'] : null;
-    $maxThresholdCifLkr = isset($input['max_threshold_cif_lkr']) && $input['max_threshold_cif_lkr'] > 0 ? (float)$input['max_threshold_cif_lkr'] : null;
+    $formulaMode = $input['formula_mode'] ?? 'official_cusdec';
+    if (!in_array($formulaMode, ['official_cusdec', 'commercial_compound'], true)) {
+        http_response_code(400);
+        echo json_encode(['status' => 'error', 'message' => 'Invalid formula_mode specified.']);
+        exit;
+    }
+
+    $categoryId = trim($input['category_id'] ?? 'hybrid_petrol');
+    $validCategories = array_column($tariffs['gazette']['categories'] ?? [], 'id');
+    if (!in_array($categoryId, $validCategories, true)) {
+        http_response_code(400);
+        echo json_encode(['status' => 'error', 'message' => "Invalid or unrecognized vehicle category: '{$categoryId}'."]);
+        exit;
+    }
+
+    $capacity = max(0.0, (float)($input['capacity'] ?? 1496));
+    $vehicleName = htmlspecialchars(trim($input['vehicle_name'] ?? 'Vehicle'), ENT_QUOTES, 'UTF-8');
+    $chassisNo = htmlspecialchars(trim($input['chassis_no'] ?? '-'), ENT_QUOTES, 'UTF-8');
+    $mfgYear = (int)($input['manufacture_year'] ?? 2024);
+
+    $minFloorCifLkr = isset($input['min_floor_cif_lkr']) && $input['min_floor_cif_lkr'] > 0 ? max(0.0, (float)$input['min_floor_cif_lkr']) : null;
+    $maxThresholdCifLkr = isset($input['max_threshold_cif_lkr']) && $input['max_threshold_cif_lkr'] > 0 ? max(0.0, (float)$input['max_threshold_cif_lkr']) : null;
 
     $isPartialLC = filter_var($input['is_partial_lc'] ?? false, FILTER_VALIDATE_BOOLEAN);
-    $outsideBalanceForeign = (float)($input['outside_balance_foreign'] ?? 0.0);
+    $outsideBalanceForeign = max(0.0, (float)($input['outside_balance_foreign'] ?? 0.0));
+
+    $allowedCurrencies = ['JPY', 'USD', 'EUR', 'GBP', 'LKR'];
 
     $valuationEngine = new ValuationEngine($settings);
     $taxEngine = new TaxEngine($tariffs);
@@ -37,19 +59,22 @@ try {
 
     // 1. Valuation & CIF Determination
     if ($calcMode === 'direct_cif') {
-        $directCurrency = $input['direct_cif_currency'] ?? 'LKR';
-        $directAmount = (float)($input['direct_cif_amount'] ?? $input['cif_lkr'] ?? 0);
+        $directCurrency = strtoupper(trim($input['direct_cif_currency'] ?? 'LKR'));
+        if (!in_array($directCurrency, $allowedCurrencies, true)) {
+            $directCurrency = 'LKR';
+        }
+        $directAmount = max(0.0, (float)($input['direct_cif_amount'] ?? $input['cif_lkr'] ?? 0));
 
         // Determine applicable Customs conversion rate
         $customsRate = 1.0;
         if ($directCurrency === 'JPY') {
-            $customsRate = (float)($input['customs_exchange_rate'] ?? $exchangeRates['JPY_TO_LKR_CUSTOMS'] ?? 2.1204);
+            $customsRate = (float)($input['customs_exchange_rate'] ?? $exchangeRates['JPY_TO_LKR_CUSTOMS'] ?? 2.0483);
         } elseif ($directCurrency === 'USD') {
-            $customsRate = (float)($input['customs_usd_rate'] ?? $exchangeRates['USD_TO_LKR_CUSTOMS'] ?? 304.50);
+            $customsRate = (float)($input['customs_usd_rate'] ?? $exchangeRates['USD_TO_LKR_CUSTOMS'] ?? 327.81);
         } elseif ($directCurrency === 'EUR') {
-            $customsRate = (float)($exchangeRates['EUR_TO_LKR_CUSTOMS'] ?? 332.80);
+            $customsRate = (float)($exchangeRates['EUR_TO_LKR_CUSTOMS'] ?? 380.16);
         } elseif ($directCurrency === 'GBP') {
-            $customsRate = (float)($exchangeRates['GBP_TO_LKR_CUSTOMS'] ?? 395.20);
+            $customsRate = (float)($exchangeRates['GBP_TO_LKR_CUSTOMS'] ?? 444.04);
         }
 
         $declaredCifLkr = ($directCurrency === 'LKR') ? $directAmount : round($directAmount * $customsRate);
@@ -58,6 +83,8 @@ try {
         $isUnderValued = false;
         if ($minFloorCifLkr !== null && $minFloorCifLkr > 0 && $declaredCifLkr < $minFloorCifLkr) {
             $effectiveCifLkr = $minFloorCifLkr;
+            $isUnderValued = true;
+        }
             $isUnderValued = true;
         }
 
@@ -142,6 +169,8 @@ try {
         'data' => [
             'vehicle_name' => $vehicleName,
             'chassis_no' => $chassisNo,
+            'category_id' => $categoryId,
+            'manufacture_year' => $mfgYear,
             'calc_mode' => $calcMode,
             'formula_mode' => $formulaMode,
             'valuation' => $valuation,

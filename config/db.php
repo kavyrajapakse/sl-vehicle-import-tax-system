@@ -20,7 +20,7 @@ class Storage {
     }
 
     public static function saveTariffs(array $data): bool {
-        return (bool)file_put_contents(self::$configFile, json_encode($data, JSON_PRETTY_PRINT));
+        return (bool)file_put_contents(self::$configFile, json_encode($data, JSON_PRETTY_PRINT), LOCK_EX);
     }
 
     public static function getAssessments(): array {
@@ -35,7 +35,7 @@ class Storage {
         $history = self::getAssessments();
         $id = 'ASS-' . date('Ymd') . '-' . substr(strtoupper(uniqid()), -4);
         $assessment['id'] = $id;
-        $assessment['created_at'] = date('Y-m-d H:i:s');
+        $assessment['created_at'] = date('Y-m-d h:i:s A');
         
         array_unshift($history, $assessment);
         // Keep latest 200 records
@@ -43,7 +43,7 @@ class Storage {
             $history = array_slice($history, 0, 200);
         }
 
-        file_put_contents(self::$historyFile, json_encode($history, JSON_PRETTY_PRINT));
+        file_put_contents(self::$historyFile, json_encode($history, JSON_PRETTY_PRINT), LOCK_EX);
         return $id;
     }
 
@@ -60,6 +60,6 @@ class Storage {
     public static function deleteAssessment(string $id): bool {
         $history = self::getAssessments();
         $newHistory = array_values(array_filter($history, fn($item) => ($item['id'] ?? '') !== $id));
-        return (bool)file_put_contents(self::$historyFile, json_encode($newHistory, JSON_PRETTY_PRINT));
+        return (bool)file_put_contents(self::$historyFile, json_encode($newHistory, JSON_PRETTY_PRINT), LOCK_EX);
     }
 }

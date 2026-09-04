@@ -70,7 +70,7 @@ class TaxEngine {
     ): array {
         $cidRate = $customCidRate ?? (float)($this->settings['default_cid_rate'] ?? 30.0);
         $surRate = $customSurRate ?? (float)($this->settings['default_sur_rate'] ?? 50.0);
-        $palRate = $customPalRate ?? (float)($this->settings['default_pal_rate'] ?? 10.0);
+        $palRate = $customPalRate ?? (float)($this->settings['default_pal_rate'] ?? 0.0);
         $vatRate = $customVatRate ?? (float)($this->settings['default_vat_rate'] ?? 18.0);
         $sslRate = $customSslRate ?? (float)($this->settings['default_ssl_rate'] ?? 2.5);
         $velFee  = (float)($this->settings['default_vel_fee'] ?? 15000);
@@ -101,15 +101,15 @@ class TaxEngine {
         }
         $xidAmount = max($calculatedXid, (int)$tariff['min_duty']);
 
-        // 4. PAL (Port and Airport Development Levy: 10% of CIF)
+        // 4. PAL (Port and Airport Development Levy: Exempt for motor vehicles under unit excise duty)
         $palTaxBase = $cifLkr;
-        $palAmount  = (int)round($palTaxBase * ($palRate / 100.0));
+        $palAmount  = ($palRate > 0) ? (int)round($palTaxBase * ($palRate / 100.0)) : 0;
 
         // 5. Base Calculation & Compounding
         if ($formulaMode === 'commercial_compound') {
             // Mode 2: Commercial Compounded Quotation format
             // SSCL Base = (CIF x 1.10) + Total CID + Excise
-            $ssclBase = ($cifLkr * 1.10) + $cidAmount + $surAmount + $xidAmount;
+            $ssclBase = ($cifLkr * 1.10) + $cidAmount + $surAmount + $xidAmount + $palAmount;
             $sslAmount = (int)round($ssclBase * ($sslRate / 100.0), 0, PHP_ROUND_HALF_UP);
 
             // VAT Base = SSCL Base + SSCL Amount
@@ -146,8 +146,8 @@ class TaxEngine {
             $luxuryTaxAmount = ($excessCif > 0) ? (int)ceil($excessCif * ($luxuryTaxRate / 100.0)) : 0;
         }
 
-        // Total Customs Tax Payable
-        $totalCustomsTax = $cidAmount + $surAmount + $xidAmount + $vatAmount + $sslAmount + $luxuryTaxAmount + (int)$velFee + (int)$comFee;
+        // Total Customs Tax Payable (Sum of all payable lines)
+        $totalCustomsTax = $cidAmount + $surAmount + $xidAmount + $palAmount + $vatAmount + $sslAmount + $luxuryTaxAmount + (int)$velFee + (int)$comFee;
 
         return [
             'formula_mode' => $formulaMode,

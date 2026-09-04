@@ -29,14 +29,21 @@ class LCEngine {
         $defaultCharges = $this->settings['default_bank_charges'] ?? [];
         $charges = array_merge($defaultCharges, $customBankCharges ?? []);
 
-        // Bank Commercial Selling Rate
-        if ($bankExchangeRate !== null && $bankExchangeRate > 0) {
+        // Bank Commercial Selling Rate per Currency
+        $currUpper = strtoupper($currency);
+        if ($currUpper === 'LKR') {
+            $effectiveBankRate = 1.0;
+        } elseif ($bankExchangeRate !== null && $bankExchangeRate > 0) {
             $effectiveBankRate = $bankExchangeRate;
         } else {
-            if ($currency === 'JPY') {
-                $effectiveBankRate = (float)($bankRates['JPY_TO_LKR_BANK'] ?? 2.1550);
+            if ($currUpper === 'JPY') {
+                $effectiveBankRate = (float)($bankRates['JPY_TO_LKR_BANK'] ?? round((float)($bankRates['JPY_TO_LKR_CUSTOMS'] ?? 2.0483) * 1.016, 4));
+            } elseif ($currUpper === 'EUR') {
+                $effectiveBankRate = (float)($bankRates['EUR_TO_LKR_BANK'] ?? round((float)($bankRates['EUR_TO_LKR_CUSTOMS'] ?? 380.16) * 1.012, 2));
+            } elseif ($currUpper === 'GBP') {
+                $effectiveBankRate = (float)($bankRates['GBP_TO_LKR_BANK'] ?? round((float)($bankRates['GBP_TO_LKR_CUSTOMS'] ?? 444.04) * 1.012, 2));
             } else {
-                $effectiveBankRate = (float)($bankRates['USD_TO_LKR_BANK'] ?? 308.20);
+                $effectiveBankRate = (float)($bankRates['USD_TO_LKR_BANK'] ?? round((float)($bankRates['USD_TO_LKR_CUSTOMS'] ?? 327.81) * 1.012, 2));
             }
         }
 

@@ -6,9 +6,12 @@
 
 require_once __DIR__ . '/config/db.php';
 
-// Handle deletion
-if (isset($_GET['delete'])) {
-    Storage::deleteAssessment($_GET['delete']);
+// Handle deletion securely via POST
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
+    $delId = trim($_POST['delete_id']);
+    if ($delId !== '') {
+        Storage::deleteAssessment($delId);
+    }
     header('Location: history.php');
     exit;
 }
@@ -105,9 +108,12 @@ $history = Storage::getAssessments();
                       <a href="print_cusdec.php?id=<?= urlencode($item['id']) ?>" target="_blank" class="btn btn-outline-dark btn-sm me-1" title="Print Official Sheet">
                         <i class="bi bi-printer"></i>
                       </a>
-                      <a href="history.php?delete=<?= urlencode($item['id']) ?>" onclick="return confirm('Delete this record?')" class="btn btn-outline-danger btn-sm" title="Delete">
-                        <i class="bi bi-trash"></i>
-                      </a>
+                      <form method="POST" action="history.php" class="d-inline" onsubmit="return confirm('Are you sure you want to delete assessment <?= htmlspecialchars($item['id'] ?? '') ?>?');">
+                        <input type="hidden" name="delete_id" value="<?= htmlspecialchars($item['id'] ?? '') ?>">
+                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Delete">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </form>
                     </td>
                   </tr>
                 <?php endforeach; ?>

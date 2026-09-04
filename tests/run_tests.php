@@ -72,13 +72,28 @@ runAssert("Valuation 3-Case Matrix", "Case A accepts declared CIF when within fa
 $valC = $valuationEngine->computeValuation(7000000, 'LKR', true, 0, 0, 1.0, 1.0, 4500000, 6000000);
 runAssert("Valuation 3-Case Matrix", "Case C assesses taxes on declared high value", $valC['cif_lkr'] == 7000000);
 
-// 5. Dual Formula Standards
+// 5. Dual Formula Standards & Line Sum Reconciliation
 $aquaAsycuda = $taxEngine->calculateTaxes(4896154, 'hybrid_petrol', 1496, 'official_cusdec');
 $aquaCommercial = $taxEngine->calculateTaxes(4896154, 'hybrid_petrol', 1496, 'commercial_compound');
 runAssert("Dual Calculation Standards", "Both Official ASYCUDA CUSDEC & Commercial Compound calculate accurately", 
     isset($aquaAsycuda['taxes']['CID']) && isset($aquaCommercial['taxes']['CID']));
 
-// 6. Currency Engine & Storage
+$linesSum = 0;
+foreach ($aquaAsycuda['taxes'] as $k => $item) {
+    if ($k === 'PAL' && ($item['amount'] ?? 0) <= 0) continue;
+    if ($k === 'LXT' && ($item['amount'] ?? 0) <= 0) continue;
+    $linesSum += $item['amount'];
+}
+runAssert("Tax Reconciliation", "Box 47 Table Line-Item Sum reconciles 100% with Total Customs Duty ($linesSum == {$aquaAsycuda['total_customs_tax']})", 
+    $linesSum === $aquaAsycuda['total_customs_tax']);
+
+// 6. LCEngine Multi-Currency Conversion
+$lcLkr = $lcEngine->calculateLandedCost(5000000, 'LKR', 0);
+$lcEur = $lcEngine->calculateLandedCost(10000, 'EUR', 0);
+runAssert("Multi-Currency LC", "LCEngine correctly handles LKR (1:1) and EUR/GBP/USD without defaulting to USD", 
+    $lcLkr['lc_principal_lkr'] === 5000000.0 && $lcEur['lc_principal_lkr'] > 3500000);
+
+// 7. Currency Engine & Storage
 $syncResult = $currEngine->syncAndSaveRates();
 runAssert("Currency Sync", "Live FX rate synchronization operational (JPY, USD, EUR, GBP)", ($syncResult['success'] ?? false));
 

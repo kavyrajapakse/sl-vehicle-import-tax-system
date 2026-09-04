@@ -126,13 +126,40 @@ $expectedLkr = round($jpyAmount * $jpyRate);
 $valJpy = $valuationEngine->computeValuation($jpyAmount, 'JPY', false, 0, 0, $jpyRate, 327.81, null, null);
 assertTest("JPY Invoice correctly converted with Customs Mid-rate", $valJpy['declared_cif_lkr'] > 0);
 
-// TEST 6: Formula Modes (ASYCUDA vs Commercial Compound)
-echo "\n--- TEST 6: ASYCUDA Port Standard vs Commercial Compound Standard ---\n";
+// TEST 6: Formula Modes & Table Line Sum Reconciliation
+echo "\n--- TEST 6: ASYCUDA Port Standard, Commercial Compound & Reconciliation ---\n";
 $aquaAsycuda = $taxEngine->calculateTaxes(4896154, 'hybrid_petrol', 1496, 'official_cusdec');
 $aquaCommercial = $taxEngine->calculateTaxes(4896154, 'hybrid_petrol', 1496, 'commercial_compound');
 assertTest("Both ASYCUDA and Commercial Compound calculate with exact statutory codes", 
     isset($aquaAsycuda['taxes']['CID']) && isset($aquaCommercial['taxes']['CID']) &&
     isset($aquaAsycuda['taxes']['XID']) && isset($aquaCommercial['taxes']['XID']));
+
+// Verify Line-Item Sum matches Total Customs Tax exactly
+$linesSum = 0;
+foreach ($aquaAsycuda['taxes'] as $key => $taxItem) {
+    if ($key === 'PAL' && ($taxItem['amount'] ?? 0) <= 0) continue;
+    if ($key === 'LXT' && ($taxItem['amount'] ?? 0) <= 0) continue;
+    $linesSum += $taxItem['amount'];
+}
+assertTest("Box 47 Table Line-Item Sum reconciles 100% with Total Customs Duty ($linesSum == {$aquaAsycuda['total_customs_tax']})", 
+    (int)$linesSum === (int)$aquaAsycuda['total_customs_tax']);
+
+// TEST 7: Multi-Currency Landed Cost Conversions in LCEngine
+echo "\n--- TEST 7: LCEngine Multi-Currency LC Conversions (LKR, USD, EUR, GBP, JPY) ---\n";
+$lcLkr = $lcEngine->calculateLandedCost(5000000, 'LKR', 0);
+assertTest("LKR Direct invoice has 1:1 conversion (Rate=1.0)", (float)$lcLkr['lc_principal_lkr'] == 5000000.0);
+
+$lcUsd = $lcEngine->calculateLandedCost(10000, 'USD', 0);
+assertTest("USD invoice converts with USD Bank selling rate (~331)", $lcUsd['lc_principal_lkr'] > 3000000);
+
+$lcEur = $lcEngine->calculateLandedCost(10000, 'EUR', 0);
+assertTest("EUR invoice converts with EUR Bank selling rate (~380)", $lcEur['lc_principal_lkr'] > 3500000);
+
+$lcGbp = $lcEngine->calculateLandedCost(10000, 'GBP', 0);
+assertTest("GBP invoice converts with GBP Bank selling rate (~440)", $lcGbp['lc_principal_lkr'] > 4000000);
+
+$lcJpy = $lcEngine->calculateLandedCost(2000000, 'JPY', 0);
+assertTest("JPY invoice converts with JPY Bank selling rate (~2.08)", $lcJpy['lc_principal_lkr'] > 4000000);
 
 echo "\n========================================================================\n";
 echo "  TEST SUMMARY: PASSED: $passed  |  FAILED: $failed\n";
