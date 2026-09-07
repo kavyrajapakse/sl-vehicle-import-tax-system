@@ -375,7 +375,7 @@ $activeGazette = $gazetteInfo['current_active'];
                   <div class="btn-group w-100" role="group">
                     <input type="radio" class="btn-check" name="formula_mode_radio" id="formula_cusdec" value="official_cusdec" checked>
                     <label class="btn btn-outline-dark fw-semibold btn-sm py-2" for="formula_cusdec">
-                      <i class="bi bi-file-earmark-check"></i> Official ASYCUDA CUSDEC
+                      <i class="bi bi-file-earmark-check"></i> ASYCUDA CUSDEC Standard
                     </label>
                     <input type="radio" class="btn-check" name="formula_mode_radio" id="formula_commercial" value="commercial_compound">
                     <label class="btn btn-outline-dark fw-semibold btn-sm py-2" for="formula_commercial">
@@ -439,7 +439,7 @@ $activeGazette = $gazetteInfo['current_active'];
                 <i class="bi bi-save"></i> Save Assessment
               </button>
               <button type="button" id="print_cusdec_btn" class="btn btn-outline-dark flex-grow-1 py-2.5 fw-semibold rounded-3">
-                <i class="bi bi-printer"></i> Print Official Sheet
+                <i class="bi bi-printer"></i> Print Simulation Sheet
               </button>
             </div>
 

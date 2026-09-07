@@ -105,7 +105,7 @@ $history = Storage::getAssessments();
                     <td class="text-end text-danger fw-bold">Rs. <?= number_format($taxes['total_customs_tax'] ?? 0) ?></td>
                     <td class="text-end text-success fw-bold">Rs. <?= number_format($landed['total_landed_cost'] ?? 0) ?></td>
                     <td class="text-center">
-                      <a href="print_cusdec.php?id=<?= urlencode($item['id']) ?>" target="_blank" class="btn btn-outline-dark btn-sm me-1" title="Print Official Sheet">
+                      <a href="print_cusdec.php?id=<?= urlencode($item['id']) ?>" target="_blank" class="btn btn-outline-dark btn-sm me-1" title="Print Simulation Sheet">
                         <i class="bi bi-printer"></i>
                       </a>
                       <form method="POST" action="history.php" class="d-inline" onsubmit="return confirm('Are you sure you want to delete assessment <?= htmlspecialchars($item['id'] ?? '') ?>?');">

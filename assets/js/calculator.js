@@ -656,8 +656,8 @@ function renderCalculationResults(data) {
     });
 
     document.getElementById('cusdec_total_amount').textContent = 'Rs. ' + formatMoney(taxes.total_customs_tax);
-    const modeLabel = (formula_mode === 'commercial_compound') ? 'COMMERCIAL QUOTATION STANDARD' : 'OFFICIAL PORT CUSDEC (ASYCUDA)';
-    document.getElementById('cusdec_gazette_info').textContent = `[${modeLabel}] GAZETTE: ${taxes.gazette_number} | HS: ${taxes.tariff_info.hs_code}`;
+    const modeLabel = (formula_mode === 'commercial_compound') ? 'COMMERCIAL QUOTATION' : 'ASYCUDA STANDARD';
+    document.getElementById('cusdec_gazette_info').textContent = `[${modeLabel}] 2026 TARIFF GUIDE | HS: ${taxes.tariff_info.hs_code}`;
   }
 
   // 4. LC Landed Cost Breakdown Table

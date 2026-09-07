@@ -168,7 +168,7 @@ class TaxEngine {
 
         return [
             'formula_mode' => $formulaMode,
-            'formula_label' => ($formulaMode === 'commercial_compound') ? 'Commercial Compounded Quotation Standard' : 'Official Port CUSDEC Standard (ASYCUDA)',
+            'formula_label' => ($formulaMode === 'commercial_compound') ? 'Commercial Compounded Quotation Standard' : 'ASYCUDA CUSDEC Standard',
             'tariff_info' => $tariff,
             'gazette_number' => $this->tariffs['gazette']['current_gazette_number'] ?? '2421/44',
             'cif_lkr' => $cifLkr,

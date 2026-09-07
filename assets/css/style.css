@@ -78,12 +78,14 @@ body {
   box-shadow: var(--shadow-elevated);
 }
 .card-modern-header {
-  padding: 18px 24px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--border-subtle);
   background: transparent;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 /* KPI Summary Cards */
@@ -124,6 +126,8 @@ body {
   border-radius: var(--radius-md);
   gap: 4px;
   display: inline-flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 .nav-pills-modern .nav-link {
   color: var(--text-muted);
@@ -133,6 +137,7 @@ body {
   border-radius: 8px;
   border: none;
   background: transparent;
+  white-space: nowrap;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .nav-pills-modern .nav-link:hover {
