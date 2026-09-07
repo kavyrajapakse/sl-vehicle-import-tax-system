@@ -35,9 +35,9 @@
             "GBP_TO_LKR_CUSTOMS": 443.46,
             "USD_TO_LKR_BANK": 332.03,
             "JPY_TO_LKR_BANK": 2.1365,
-            "last_synced_at": "2026-09-04 17:12:46",
+            "last_synced_at": "2026-09-07 16:53:00",
             "USD_TO_JPY_CROSS": 156.02,
-            "sync_source": "Live Global FX Market Feed (USD base)"
+            "sync_source": "Sri Lanka Customs Official FX Schedule & Global Market Feed (USD base)"
         },
         "default_bank_charges": {
             "lc_opening_commission_pct": 0.25,
@@ -52,7 +52,9 @@
         }
     },
     "gazette": {
-        "current_gazette_number": "2421\/44 OF 31.01.2025 (BUDGET 2025)",
+        "tariff_version": "Sri Lanka Customs National Imports Tariff Guide 2026",
+        "tariff_effective_date": "2026-04-01",
+        "current_gazette_number": "Sri Lanka Customs National Imports Tariff Guide 2026 (Effective 01.04.2026)",
         "categories": [
             {
                 "id": "hybrid_petrol",
@@ -251,12 +253,14 @@
             },
             {
                 "id": "electric_bev",
-                "name": "Electric Car \/ SUV (BEV) - HS 8703.80",
+                "name": "Electric Car / SUV (BEV) - HS 8703.80",
                 "fuel_type": "electric",
                 "hs_heading": "8703.80",
                 "unit": "kW",
                 "tiers": [
                     {
+                        "min_kw": 0,
+                        "max_kw": 50,
                         "min_cc": 0,
                         "max_cc": 50,
                         "rate_per_unit": 9050,
@@ -264,6 +268,8 @@
                         "hs_code": "8703.80.31"
                     },
                     {
+                        "min_kw": 51,
+                        "max_kw": 100,
                         "min_cc": 51,
                         "max_cc": 100,
                         "rate_per_unit": 12050,
@@ -271,6 +277,8 @@
                         "hs_code": "8703.80.32"
                     },
                     {
+                        "min_kw": 101,
+                        "max_kw": 200,
                         "min_cc": 101,
                         "max_cc": 200,
                         "rate_per_unit": 18100,
@@ -278,6 +286,8 @@
                         "hs_code": "8703.80.33"
                     },
                     {
+                        "min_kw": 201,
+                        "max_kw": 9999,
                         "min_cc": 201,
                         "max_cc": 9999,
                         "rate_per_unit": 48300,
@@ -448,17 +458,19 @@
             },
             {
                 "id": "three_wheeler_electric",
-                "name": "Three-Wheeler Electric (e-Tuk) - HS 8703.80",
+                "name": "Three-Wheeler Electric (e-Tuk) - HS 8703.80.11",
                 "fuel_type": "electric",
-                "hs_heading": "8703.80.10",
+                "hs_heading": "8703.80.11",
                 "unit": "kW",
                 "tiers": [
                     {
+                        "min_kw": 0,
+                        "max_kw": 9999,
                         "min_cc": 0,
                         "max_cc": 9999,
                         "rate_per_unit": 35000,
                         "min_duty": 350000,
-                        "hs_code": "8703.80.10"
+                        "hs_code": "8703.80.11"
                     }
                 ]
             },

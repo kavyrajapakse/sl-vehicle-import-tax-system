@@ -24,7 +24,9 @@ class TaxEngine {
             if ($cat['id'] === $categoryId) {
                 $tiers = $cat['tiers'] ?? [];
                 foreach ($tiers as $tier) {
-                    if ($capacity >= $tier['min_cc'] && $capacity <= $tier['max_cc']) {
+                    $minCap = (float)($tier['min_kw'] ?? $tier['min_cc'] ?? 0);
+                    $maxCap = (float)($tier['max_kw'] ?? $tier['max_cc'] ?? 99999);
+                    if ($capacity >= $minCap && $capacity <= $maxCap) {
                         return [
                             'category_id' => $cat['id'],
                             'category_name' => $cat['name'],
