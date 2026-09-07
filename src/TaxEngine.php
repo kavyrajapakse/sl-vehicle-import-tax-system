@@ -39,7 +39,15 @@ class TaxEngine {
             }
         }
 
-        // Fallback default
+        // Dynamic Fallback default based on category
+        $fallbackHs = '8703.40.35';
+        if (strpos($categoryId, 'petrol_conventional') !== false) $fallbackHs = '8703.22.38';
+        elseif (strpos($categoryId, 'diesel') !== false) $fallbackHs = '8703.32.28';
+        elseif (strpos($categoryId, 'electric') !== false) $fallbackHs = '8703.80.22';
+        elseif (strpos($categoryId, 'bus') !== false) $fallbackHs = '8702.10.21';
+        elseif (strpos($categoryId, 'truck') !== false) $fallbackHs = '8704.21.21';
+        elseif (strpos($categoryId, 'double_cab') !== false) $fallbackHs = '8704.21.51';
+
         return [
             'category_id' => $categoryId,
             'category_name' => 'General Vehicle',
@@ -47,7 +55,7 @@ class TaxEngine {
             'unit' => 'cc',
             'rate_per_unit' => 3450.0,
             'min_duty' => 0.0,
-            'hs_code' => '8703.40.21'
+            'hs_code' => $fallbackHs
         ];
     }
 
@@ -107,25 +115,30 @@ class TaxEngine {
 
         // 5. Luxury Tax (LXT - Front-end tax applied on luxury excess CIF)
         $fuelType = $tariff['fuel_type'] ?? 'petrol';
-        if ($formulaMode === 'commercial_compound') {
-            $threshold = $customLuxuryThreshold ?? 5500000;
-            $luxuryTaxRate = $customLuxuryRate ?? 80.0;
-            $excessCif = max(0.0, $cifLkr - $threshold);
-            $luxuryTaxAmount = ($excessCif > 0) ? (int)round($excessCif * ($luxuryTaxRate / 100.0), 0, PHP_ROUND_HALF_UP) : 0;
-            $lxtTaxBase = $excessCif;
-        } else {
-            $thresholds = $this->settings['luxury_tax_thresholds'] ?? [
-                'petrol' => 5000000,
-                'diesel' => 6000000,
-                'hybrid' => 5000000,
-                'electric' => 12000000
-            ];
-            $threshold = $customLuxuryThreshold ?? ($thresholds[$fuelType] ?? 5000000);
-            $luxuryTaxRate = $customLuxuryRate ?? (float)($this->settings['luxury_tax_rate'] ?? 100.0);
-            $excessCif = max(0.0, $cifLkr - $threshold);
-            $luxuryTaxAmount = ($excessCif > 0) ? (int)ceil($excessCif * ($luxuryTaxRate / 100.0)) : 0;
-            $lxtTaxBase = $excessCif;
-        }
+        $thresholds = $this->settings['luxury_tax_thresholds'] ?? [
+            'petrol' => 5000000,
+            'diesel' => 6000000,
+            'hybrid_petrol' => 5500000,
+            'phev_petrol' => 5500000,
+            'hybrid_diesel' => 6500000,
+            'dhev_diesel' => 6500000,
+            'electric' => 12000000
+        ];
+        $rates = $this->settings['luxury_tax_rates'] ?? [
+            'petrol' => 100.0,
+            'diesel' => 120.0,
+            'hybrid_petrol' => 80.0,
+            'phev_petrol' => 80.0,
+            'hybrid_diesel' => 90.0,
+            'dhev_diesel' => 90.0,
+            'electric' => 60.0
+        ];
+
+        $threshold = $customLuxuryThreshold ?? ($thresholds[$fuelType] ?? 5000000);
+        $luxuryTaxRate = $customLuxuryRate ?? ($rates[$fuelType] ?? 100.0);
+        $excessCif = max(0.0, $cifLkr - $threshold);
+        $luxuryTaxAmount = ($excessCif > 0) ? (int)round($excessCif * ($luxuryTaxRate / 100.0), 0, PHP_ROUND_HALF_UP) : 0;
+        $lxtTaxBase = $excessCif;
 
         // 6. Base Calculation & Compounding (ASYCUDA Cascade: Base = CIF + CID + SUR + XID + PAL + LXT)
         if ($formulaMode === 'commercial_compound') {

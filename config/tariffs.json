@@ -12,13 +12,22 @@
         "luxury_tax_thresholds": {
             "petrol": 5000000,
             "diesel": 6000000,
-            "hybrid_petrol": 5000000,
-            "phev_petrol": 5000000,
-            "hybrid_diesel": 6000000,
-            "dhev_diesel": 6000000,
+            "hybrid_petrol": 5500000,
+            "phev_petrol": 5500000,
+            "hybrid_diesel": 6500000,
+            "dhev_diesel": 6500000,
             "electric": 12000000
         },
-        "luxury_tax_rate": 100,
+        "luxury_tax_rates": {
+            "petrol": 100,
+            "diesel": 120,
+            "hybrid_petrol": 80,
+            "phev_petrol": 80,
+            "hybrid_diesel": 90,
+            "dhev_diesel": 90,
+            "electric": 60
+        },
+        "luxury_tax_rate": 80,
         "exchange_rates": {
             "JPY_TO_LKR_CUSTOMS": 2.1029,
             "USD_TO_LKR_CUSTOMS": 328.09,
@@ -64,7 +73,7 @@
                         "max_cc": 1300,
                         "rate_per_unit": 2750,
                         "min_duty": 0,
-                        "hs_code": "8703.40.35"
+                        "hs_code": "8703.40.34"
                     },
                     {
                         "min_cc": 1301,

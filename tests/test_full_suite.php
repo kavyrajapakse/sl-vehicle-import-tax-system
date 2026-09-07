@@ -153,6 +153,13 @@ $pradoLux = $taxEngine->calculateTaxes(12500000, 'diesel_conventional', 2755, 'o
 assertTest("Luxury Vehicle (Prado 12.5M CIF > 6.0M threshold) has LXT > 0 and compounds into base", 
     $pradoLux['taxes']['LXT']['amount'] > 0 && $pradoLux['statutory_base'] > 20000000);
 
+// Hybrid Vezel e:HEV 1496cc exact HS code and Luxury Tax (5.5M threshold @ 80%)
+$vezelTest = $taxEngine->calculateTaxes(5950000, 'hybrid_petrol', 1496, 'official_cusdec');
+assertTest("Honda Vezel e:HEV 1496cc resolves to exact 8-digit HS Code 8703.40.35", 
+    $vezelTest['tariff_info']['hs_code'] === '8703.40.35');
+assertTest("Honda Vezel (5.95M CIF) has Luxury Tax = 450k x 80% = Rs. 360,000", 
+    $vezelTest['taxes']['LXT']['amount'] === 360000);
+
 // TEST 7: Multi-Currency Landed Cost Conversions in LCEngine
 echo "\n--- TEST 7: LCEngine Multi-Currency LC Conversions (LKR, USD, EUR, GBP, JPY) ---\n";
 $lcLkr = $lcEngine->calculateLandedCost(5000000, 'LKR', 0);

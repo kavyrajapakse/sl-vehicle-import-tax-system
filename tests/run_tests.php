@@ -87,7 +87,14 @@ foreach ($aquaAsycuda['taxes'] as $k => $item) {
 runAssert("Tax Reconciliation", "Box 47 Table Line-Item Sum reconciles 100% with Total Customs Duty ($linesSum == {$aquaAsycuda['total_customs_tax']})", 
     $linesSum === $aquaAsycuda['total_customs_tax']);
 
-// 6. LCEngine Multi-Currency Conversion
+// 6. National 8-Digit HS Code & 2025 Luxury Tax Rules (Rs. 5.5M / 80% on Hybrid)
+$vezelTest = $taxEngine->calculateTaxes(5950000, 'hybrid_petrol', 1496, 'official_cusdec');
+runAssert("National HS Code", "Honda Vezel e:HEV 1496cc maps to exact 8-digit HS 8703.40.35", 
+    $vezelTest['tariff_info']['hs_code'] === '8703.40.35');
+runAssert("Hybrid Luxury Tax", "Hybrid Luxury Tax applies 5.5M threshold @ 80% (5.95M CIF -> Rs. 360,000)", 
+    $vezelTest['taxes']['LXT']['amount'] === 360000);
+
+// 7. LCEngine Multi-Currency Conversion
 $lcLkr = $lcEngine->calculateLandedCost(5000000, 'LKR', 0);
 $lcEur = $lcEngine->calculateLandedCost(10000, 'EUR', 0);
 runAssert("Multi-Currency LC", "LCEngine correctly handles LKR (1:1) and EUR/GBP/USD without defaulting to USD", 
