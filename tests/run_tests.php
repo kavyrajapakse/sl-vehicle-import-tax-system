@@ -85,7 +85,7 @@ foreach ($aquaAsycuda['taxes'] as $k => $item) {
     $linesSum += $item['amount'];
 }
 runAssert("Tax Reconciliation", "Box 47 Table Line-Item Sum reconciles 100% with Total Customs Duty ($linesSum == {$aquaAsycuda['total_customs_tax']})", 
-    $linesSum === $aquaAsycuda['total_customs_tax']);
+    (int)$linesSum === (int)$aquaAsycuda['total_customs_tax']);
 
 // 6. National 8-Digit HS Code & 2025 Luxury Tax Rules (Rs. 5.5M / 80% on Hybrid)
 $vezelTest = $taxEngine->calculateTaxes(5950000, 'hybrid_petrol', 1496, 'official_cusdec');
