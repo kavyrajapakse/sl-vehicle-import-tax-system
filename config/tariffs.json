@@ -11,12 +11,12 @@
         "used_valuation_factor": 85,
         "luxury_tax_thresholds": {
             "petrol": 5000000,
-            "diesel": 6000000,
+            "diesel": 5000000,
             "hybrid_petrol": 5500000,
             "phev_petrol": 5500000,
-            "hybrid_diesel": 6500000,
-            "dhev_diesel": 6500000,
-            "electric": 12000000
+            "hybrid_diesel": 5500000,
+            "dhev_diesel": 5500000,
+            "electric": 6000000
         },
         "luxury_tax_rates": {
             "petrol": 100,
@@ -173,10 +173,17 @@
                         "max_cc": 2500,
                         "rate_per_unit": 8450,
                         "min_duty": 0,
-                        "hs_code": "8703.23.70"
+                        "hs_code": "8703.23.60"
                     },
                     {
                         "min_cc": 2501,
+                        "max_cc": 2750,
+                        "rate_per_unit": 9650,
+                        "min_duty": 0,
+                        "hs_code": "8703.23.65"
+                    },
+                    {
+                        "min_cc": 2751,
                         "max_cc": 3000,
                         "rate_per_unit": 10850,
                         "min_duty": 0,
@@ -433,8 +440,8 @@
                     {
                         "min_cc": 0,
                         "max_cc": 9999,
-                        "rate_per_unit": 650000,
-                        "min_duty": 650000,
+                        "rate_per_unit": 1207250,
+                        "min_duty": 1207250,
                         "hs_code": "8703.90.10"
                     }
                 ]
@@ -457,29 +464,29 @@
             },
             {
                 "id": "motorcycle_petrol",
-                "name": "Motorcycle \/ Scooter (Spark-Ignition) - HS 8711.20",
+                "name": "Motorcycle / Scooter (Spark-Ignition) - HS 8711.20",
                 "fuel_type": "petrol",
                 "hs_heading": "8711.20",
                 "unit": "cc",
                 "tiers": [
                     {
                         "min_cc": 0,
-                        "max_cc": 125,
-                        "rate_per_unit": 1650,
+                        "max_cc": 200,
+                        "rate_per_unit": 1400,
                         "min_duty": 150000,
                         "hs_code": "8711.20.10"
                     },
                     {
-                        "min_cc": 126,
+                        "min_cc": 201,
                         "max_cc": 250,
-                        "rate_per_unit": 2250,
+                        "rate_per_unit": 2050,
                         "min_duty": 250000,
-                        "hs_code": "8711.20.20"
+                        "hs_code": "8711.20.30"
                     },
                     {
                         "min_cc": 251,
                         "max_cc": 9999,
-                        "rate_per_unit": 3500,
+                        "rate_per_unit": 3000,
                         "min_duty": 450000,
                         "hs_code": "8711.20.90"
                     }
