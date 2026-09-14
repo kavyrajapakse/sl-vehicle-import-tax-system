@@ -147,6 +147,21 @@ function initEventListeners() {
   if (yearSelect) {
     yearSelect.addEventListener('change', (e) => {
       const selectedYear = parseInt(e.target.value) || 2024;
+
+      // Update vehicle name and search input year if they contain a year pattern like (2024)
+      const nameInput = document.getElementById('vehicle_name');
+      if (nameInput && nameInput.value) {
+        if (/\(\d{4}(?:-\d{4})?\)/.test(nameInput.value)) {
+          nameInput.value = nameInput.value.replace(/\(\d{4}(?:-\d{4})?\)/, `(${selectedYear})`);
+        }
+      }
+      const searchInput = document.getElementById('vehicle_search_input');
+      if (searchInput && searchInput.value) {
+        if (/\(\d{4}(?:-\d{4})?\)/.test(searchInput.value)) {
+          searchInput.value = searchInput.value.replace(/\(\d{4}(?:-\d{4})?\)/, `(${selectedYear})`);
+        }
+      }
+
       if (selectedVehicleData) {
         const baseYear = selectedVehicleData.mfg_year || 2024;
         const yearDiff = selectedYear - baseYear;

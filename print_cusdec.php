@@ -106,6 +106,11 @@ $tariff = $taxes['tariff_info'] ?? [];
       $declaredCurrency = $valuation['currency'] ?? $valuation['direct_currency'] ?? $landed['foreign_currency'] ?? 'JPY';
       $declaredAmount = (float)($valuation['website_price'] ?? $valuation['direct_amount'] ?? $landed['foreign_invoice_amount'] ?? 0);
       $exchangeRateVal = (float)($valuation['customs_exchange_rate'] ?? $valuation['exchange_rate'] ?? 2.0483);
+      $mfgYear = $assessment['manufacture_year'] ?? $valuation['mfg_year'] ?? 2024;
+      $vehicleDisplayName = $assessment['vehicle_name'] ?? 'Vehicle';
+      if (!empty($mfgYear) && preg_match('/\(\d{4}(?:-\d{4})?\)/', $vehicleDisplayName)) {
+          $vehicleDisplayName = preg_replace('/\(\d{4}(?:-\d{4})?\)/', '(' . $mfgYear . ')', $vehicleDisplayName);
+      }
 
       if ($declaredAmount <= 0 && !empty($taxes['cif_lkr'])) {
           if ($exchangeRateVal > 1.0 && $declaredCurrency !== 'LKR') {
@@ -121,7 +126,11 @@ $tariff = $taxes['tariff_info'] ?? [];
         <table class="table table-sm table-bordered mb-0">
           <tr>
             <th class="bg-light" style="width: 40%">Vehicle Description:</th>
-            <td class="fw-bold"><?= htmlspecialchars($assessment['vehicle_name'] ?? 'N/A') ?></td>
+            <td class="fw-bold"><?= htmlspecialchars($vehicleDisplayName) ?></td>
+          </tr>
+          <tr>
+            <th class="bg-light">Year of Manufacture:</th>
+            <td><span class="badge bg-secondary"><?= htmlspecialchars($mfgYear) ?></span></td>
           </tr>
           <tr>
             <th class="bg-light">Chassis / Frame No:</th>
@@ -145,7 +154,7 @@ $tariff = $taxes['tariff_info'] ?? [];
           </tr>
           <tr>
             <th class="bg-light">Customs Gazette:</th>
-            <td><?= htmlspecialchars($taxes['gazette_number'] ?? 'BUDGET 2025') ?></td>
+            <td><?= htmlspecialchars($taxes['gazette_number'] ?? '2026 Tariff Guide') ?></td>
           </tr>
           <tr>
             <th class="bg-light">Declared LC Value:</th>

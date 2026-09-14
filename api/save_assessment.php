@@ -18,6 +18,7 @@ try {
         'vehicle_name' => htmlspecialchars(trim($input['vehicle_name'] ?? 'Vehicle'), ENT_QUOTES, 'UTF-8'),
         'chassis_no' => htmlspecialchars(trim($input['chassis_no'] ?? '-'), ENT_QUOTES, 'UTF-8'),
         'category_id' => trim($input['category_id'] ?? 'hybrid_petrol'),
+        'manufacture_year' => (int)($input['manufacture_year'] ?? 2024),
         'capacity' => (float)($input['capacity'] ?? 1496),
         'formula_mode' => trim($input['formula_mode'] ?? 'official_cusdec'),
         'valuation' => $input['valuation'] ?? [],
